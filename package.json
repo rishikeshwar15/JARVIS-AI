@@ -1,0 +1,77 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "description": "J.A.R.V.I.S. — voice assistant with Iron Man screen. Talk in English, Tamil or Tanglish.",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node --max-old-space-size=4096 bridge/server.js",
+    "desktop": "electron .",
+    "package:win": "electron-builder --win nsis portable",
+    "test": "node tests/run-tests.js",
+    "test:images": "node tests/images-live.mjs"
+  },
+  "build": {
+    "appId": "com.jarvis.agent",
+    "productName": "JARVIS",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**",
+      "bridge/**",
+      "src/**",
+      "assets/**",
+      "package.json",
+      "!bridge/chrome-profile/**",
+      "!bridge/browser-profile-*/**",
+      "!bridge/image-cache/**",
+      "!bridge/jarvis.db*",
+      "!bridge/*.dpapi",
+      "!bridge/.env",
+      "!bridge/voice-log.jsonl*",
+      "!bridge/web-cache.json",
+      "!bridge/tasks.json",
+      "!bridge/reminders.json",
+      "!bridge/pinned-rules.json",
+      "!bridge/browser-pref.json",
+      "!bridge/images-settings.json",
+      "!bridge/jarvis-trash/**",
+      "!bridge/mcp-servers.json",
+      "!bridge/key-meta.json"
+    ],
+    "asarUnpack": [
+      "bridge/**",
+      "src/**",
+      "node_modules/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/logo.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "JARVIS"
+    },
+    "portable": {
+      "artifactName": "JARVIS-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
